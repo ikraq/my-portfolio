@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun, Code2, Search, FileText } from 'lucide-react';
+import { Menu, X, Moon, Sun, Search, FileText } from 'lucide-react';
+import BrandMark from './BrandMark';
 import './Navbar.css';
 
 const NAV_ITEMS = [
@@ -39,10 +40,16 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
   return (
     <nav className={`navbar ${scrolled ? 'glass navbar-scrolled' : ''}`} aria-label="Primary Navigation">
       <div className="container nav-container">
-        <a href="#home" className="logo" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>
-          <span className="logo-mark">
-            <Code2 size={18} />
-          </span>
+        <a
+          href="#home"
+          className="logo"
+          title="Ikraq — Software Engineering & Data Analytics"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick('home');
+          }}
+        >
+          <BrandMark size={36} className="logo-emblem" />
           <span className="logo-text">Ikraq<span>.</span></span>
         </a>
 

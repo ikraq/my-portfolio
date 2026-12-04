@@ -9,6 +9,7 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import ResumeModal from './components/ResumeModal';
 import CommandPalette from './components/CommandPalette';
+import BrandMark from './components/BrandMark';
 import { profileData } from './data/portfolioData';
 import './index.css';
 
@@ -144,12 +145,15 @@ function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <div className="footer-brand">
-            <strong>{profileData.shortName}</strong>
-            <span>
-              &copy; {new Date().getFullYear()} &middot; UTHM Software Engineering &amp; Data
-              Analytics Portfolio
-            </span>
+          <div className="footer-brand" style={{ flexDirection: 'row', alignItems: 'center', gap: '0.85rem' }}>
+            <BrandMark size={34} />
+            <div>
+              <strong style={{ display: 'block' }}>{profileData.shortName}</strong>
+              <span>
+                &copy; {new Date().getFullYear()} &middot; UTHM Software Engineering &amp; Data
+                Analytics Portfolio
+              </span>
+            </div>
           </div>
 
           <div className="footer-links">

@@ -32,16 +32,16 @@
   flex-shrink: 0;
 }
 
-.logo-mark {
-  width: 34px;
-  height: 34px;
+.logo-emblem {
+  display: block;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 16px -4px var(--accent-glow);
+  box-shadow: 0 6px 18px -5px var(--accent-glow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.logo:hover .logo-emblem {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 10px 22px -5px var(--accent-glow);
 }
 
 .logo-text span {
