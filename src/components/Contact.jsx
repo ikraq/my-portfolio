@@ -16,13 +16,6 @@ import {
 import { profileData } from '../data/portfolioData';
 import './Contact.css';
 
-const SUBJECT_OPTIONS = [
-  { id: 'Career Opportunity', short: 'Career / Role' },
-  { id: 'Data Analytics Role', short: 'Data Analytics' },
-  { id: 'Software Engineering Role', short: 'Software Eng' },
-  { id: 'General Inquiry', short: 'General' },
-];
-
 function getMalaysiaTimeString() {
   try {
     return new Intl.DateTimeFormat('en-MY', {
@@ -40,7 +33,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'Career Opportunity',
+    subject: '',
     message: '',
   });
   const [composerTab, setComposerTab] = useState('write');
@@ -58,7 +51,6 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     if (hireSignal > 0) {
       setSubmittedDraft(null);
       setComposerTab('write');
-      setFormData((prev) => ({ ...prev, subject: 'Career Opportunity' }));
       setTimeout(() => {
         nameInputRef.current?.focus();
       }, 350);
@@ -77,18 +69,22 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
 
   const handleInsertStarterNote = () => {
     const senderGreet = formData.name ? `Best regards,\n${formData.name}` : 'Best regards,';
-    const text =
-      formData.subject === 'General Inquiry'
-        ? `Hi Mohamad Ikraq,\n\nI visited your portfolio and would like to connect regarding a collaboration or engineering opportunity.\n\n${senderGreet}`
-        : `Hi Mohamad Ikraq,\n\nWe reviewed your portfolio and would like to discuss a ${formData.subject} with our team. When are you available for a quick intro call?\n\n${senderGreet}`;
-    setFormData((prev) => ({ ...prev, message: text }));
+    const nextSubject = formData.subject.trim() || 'Opportunity in Software / Data Analytics';
+    const text = `Hi Mohamad Ikraq,\n\nWe reviewed your portfolio and would like to discuss a ${nextSubject.toLowerCase()} with our team. When are you available for a quick intro call?\n\n${senderGreet}`;
+    setFormData((prev) => ({
+      ...prev,
+      subject: nextSubject,
+      message: text,
+    }));
     setComposerTab('write');
   };
+
+  const resolveSubject = (subj) => subj.trim() || 'Portfolio Inquiry';
 
   const buildMailtoHref = (draft) => {
     const body = `From: ${draft.name} (${draft.email})\n\n${draft.message}`;
     return `mailto:${profileData.email}?subject=${encodeURIComponent(
-      draft.subject
+      resolveSubject(draft.subject)
     )}&body=${encodeURIComponent(body)}`;
   };
 
@@ -96,23 +92,26 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     const body = `From: ${draft.name} (${draft.email})\n\n${draft.message}`;
     return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
       profileData.email
-    )}&su=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(body)}`;
+    )}&su=${encodeURIComponent(resolveSubject(draft.subject))}&body=${encodeURIComponent(body)}`;
   };
 
   const buildWhatsAppHref = (draft) => {
     const text = draft
-      ? `[${draft.subject}] Hi Ikraq, I'm ${draft.name} (${draft.email}). ${draft.message}`
-      : `Hi Mohamad Ikraq, I saw your portfolio and would like to connect regarding a ${formData.subject}.`;
+      ? `[${resolveSubject(draft.subject)}] Hi Ikraq, I'm ${draft.name} (${draft.email}). ${draft.message}`
+      : `Hi Mohamad Ikraq, I saw your portfolio and would like to connect.`;
     return `https://wa.me/60172728387?text=${encodeURIComponent(text)}`;
   };
 
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim());
   const isReadyToDispatch =
-    formData.name.trim().length > 0 && isEmailValid && formData.message.trim().length > 5;
+    formData.name.trim().length > 0 &&
+    isEmailValid &&
+    formData.subject.trim().length > 0 &&
+    formData.message.trim().length > 5;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const draft = { ...formData };
+    const draft = { ...formData, subject: resolveSubject(formData.subject) };
     setSubmittedDraft(draft);
     window.location.href = buildMailtoHref(draft);
     onCopy(
@@ -268,7 +267,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
             </div>
           </div>
 
-          {/* Right Column: Clean Minimalist Composer + Envelope Preview */}
+          {/* Right Column: Clean Composer + Envelope Preview */}
           <div className="surface-card contact-composer-card">
             <div className="composer-topbar">
               <div className="composer-route">
@@ -367,7 +366,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     setFormData({
                       name: '',
                       email: '',
-                      subject: 'Career Opportunity',
+                      subject: '',
                       message: '',
                     });
                   }}
@@ -390,7 +389,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                   </div>
                   <div>
                     <span>Subject</span>
-                    <strong>{formData.subject}</strong>
+                    <strong>{resolveSubject(formData.subject)}</strong>
                   </div>
                 </div>
                 <div className="envelope-body-card">
@@ -453,21 +452,16 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                 </div>
 
                 <div className="form-group">
-                  <label>Role Focus</label>
-                  <div className="chip-selector-row" role="radiogroup" aria-label="Role focus">
-                    {SUBJECT_OPTIONS.map((option) => (
-                      <button
-                        key={option.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={formData.subject === option.id}
-                        className={`choice-pill ${formData.subject === option.id ? 'active' : ''}`}
-                        onClick={() => setFormData((prev) => ({ ...prev, subject: option.id }))}
-                      >
-                        {option.short}
-                      </button>
-                    ))}
-                  </div>
+                  <label htmlFor="subject">Subject</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    required
+                    placeholder="e.g. Data Analytics Role, Software Engineering, Inquiry"
+                  />
                 </div>
 
                 <div className="form-group">
@@ -488,7 +482,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    placeholder="Share your role or project details, or click 'Use Starter Note'..."
+                    placeholder="Share your message details or click 'Use Starter Note'..."
                   />
                 </div>
 
@@ -496,7 +490,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                   <span className="readiness-hint">
                     {isReadyToDispatch
                       ? 'Ready to send via Email or WhatsApp'
-                      : 'Fill name, valid email & message'}
+                      : 'Fill name, email, subject & message'}
                   </span>
                   <button type="submit" className="btn btn-primary submit-btn">
                     Send Message <Send size={16} />

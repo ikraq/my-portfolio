@@ -268,35 +268,6 @@ a.channel-value:hover {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.chip-selector-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.choice-pill {
-  padding: 0.4rem 0.78rem;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-secondary);
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  font-weight: 500;
-  transition: all 0.16s ease;
-}
-
-.choice-pill:hover {
-  border-color: var(--accent-primary);
-  color: var(--text-primary);
-}
-
-.choice-pill.active {
-  background-color: var(--accent-soft);
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  font-weight: 600;
-}
-
 .composer-submit-row {
   display: flex;
   justify-content: space-between;
