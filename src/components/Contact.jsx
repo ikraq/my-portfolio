@@ -20,7 +20,7 @@ const SUBJECT_OPTIONS = [
   'General Inquiry',
 ];
 
-const Contact = ({ onCopy, hireSignal }) => {
+const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -86,10 +86,10 @@ const Contact = ({ onCopy, hireSignal }) => {
   };
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className={`section ${isBand ? 'section-band' : ''}`}>
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">06 / Get In Touch</span>
+          <span className="section-eyebrow">{stepNumber} / Get In Touch</span>
           <h2 className="section-title">Let&apos;s Connect</h2>
           <p className="section-subtitle">
             Seeking a 6-month industrial training placement ({profileData.internshipPeriod}) in

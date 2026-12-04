@@ -90,6 +90,36 @@
   gap: 0.65rem;
 }
 
+.nav-living-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.nav-living-pill:hover,
+.nav-living-pill.morphed {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.morphed-mobile {
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+  background-color: var(--accent-soft) !important;
+}
+
 .nav-icon-pill {
   display: inline-flex;
   align-items: center;

@@ -48,7 +48,15 @@ const STACK_BUCKETS = [
   },
 ];
 
-const Hero = ({ onHireClick, onOpenResume, onCopy, runSignal }) => {
+const Hero = ({
+  onHireClick,
+  onOpenResume,
+  onCopy,
+  runSignal,
+  adaptiveCopy,
+  layoutMode = 'exploratory',
+  onSignal,
+}) => {
   const [activeTab, setActiveTab] = useState('python');
   const [copiedCode, setCopiedCode] = useState(false);
   const [hasExecuted, setHasExecuted] = useState(false);
@@ -92,13 +100,31 @@ const Hero = ({ onHireClick, onOpenResume, onCopy, runSignal }) => {
   const handleRunAnalysis = () => {
     setActiveTab('output');
     setHasExecuted(true);
+    onSignal?.('data');
+  };
+
+  const primaryHref =
+    layoutMode === 'data-focus'
+      ? '#datalab'
+      : layoutMode === 'essentials'
+        ? '#contact'
+        : layoutMode === 'editorial'
+          ? '#education'
+          : '#projects';
+
+  const copy = adaptiveCopy || {
+    eyebrow: `Seeking 6-Month Internship (${profileData.internshipPeriod})`,
+    headlineLead: 'Building data-driven software with',
+    headlineAccent: 'analytical precision.',
+    subtitleLead: profileData.summary,
+    primaryCta: 'Explore SAKT Project',
   };
 
   return (
     <section
       id="home"
       ref={sectionRef}
-      className="hero-section section"
+      className={`hero-section section ${layoutMode === 'essentials' ? 'hero-essentials' : ''}`}
       onMouseMove={handlePointerMove}
       onMouseLeave={handlePointerLeave}
     >
@@ -117,13 +143,13 @@ const Hero = ({ onHireClick, onOpenResume, onCopy, runSignal }) => {
             title="Jump to contact form for internship opportunities"
           >
             <span className="badge-dot" />
-            <span>Seeking 6-Month Internship ({profileData.internshipPeriod})</span>
+            <span>{copy.eyebrow}</span>
             <ArrowRight size={14} className="badge-arrow" />
           </button>
 
           <h1 className="hero-title">
-            Building data-driven software with{' '}
-            <span className="gradient-text">analytical precision.</span>
+            {copy.headlineLead}{' '}
+            <span className="gradient-text">{copy.headlineAccent}</span>
           </h1>
 
           <p className="hero-identity">
@@ -131,16 +157,23 @@ const Hero = ({ onHireClick, onOpenResume, onCopy, runSignal }) => {
             Engineering student at <strong>{profileData.university}</strong>.
           </p>
 
-          <p className="hero-description">{profileData.summary}</p>
+          <p className="hero-description">{copy.subtitleLead}</p>
 
           <div className="hero-actions">
-            <a href="#projects" className="btn btn-primary hero-btn">
-              Explore SAKT Project <ArrowRight size={17} />
+            <a href={primaryHref} className="btn btn-primary hero-btn">
+              {copy.primaryCta} <ArrowRight size={17} />
             </a>
             <button type="button" onClick={onHireClick} className="btn btn-outline hero-btn">
               Hire Me for Internship
             </button>
-            <button type="button" onClick={onOpenResume} className="btn btn-outline hero-btn">
+            <button
+              type="button"
+              onClick={() => {
+                onSignal?.('recruiter');
+                onOpenResume();
+              }}
+              className="btn btn-outline hero-btn"
+            >
               <FileText size={16} /> Resume
             </button>
           </div>

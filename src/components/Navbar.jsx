@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun, Search, FileText } from 'lucide-react';
+import { Menu, X, Moon, Sun, Search, FileText, SlidersHorizontal } from 'lucide-react';
 import BrandMark from './BrandMark';
 import './Navbar.css';
 
-const NAV_ITEMS = [
+const ALL_NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
@@ -13,9 +13,24 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommandPalette, onHireClick }) => {
+const Navbar = ({
+  theme,
+  toggleTheme,
+  activeSection,
+  visibleSections,
+  activeMorphLabel = 'Living UI',
+  isMorphed = false,
+  onOpenLivingDock,
+  onOpenResume,
+  onOpenCommandPalette,
+  onHireClick,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const navItems = visibleSections
+    ? ALL_NAV_ITEMS.filter((item) => item.id === 'home' || visibleSections.includes(item.id))
+    : ALL_NAV_ITEMS;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 16);
@@ -56,7 +71,7 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
 
         <div className="desktop-menu">
           <ul className="nav-links">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
@@ -75,13 +90,23 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
           <div className="nav-actions">
             <button
               type="button"
+              onClick={onOpenLivingDock}
+              className={`nav-living-pill ${isMorphed ? 'morphed' : ''}`}
+              title="Open Self-Morphing Living UI & Voice Controller (Ctrl+J)"
+              aria-label="Open Living UI Controller"
+            >
+              <SlidersHorizontal size={14} />
+              <span>{activeMorphLabel}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={onOpenCommandPalette}
               className="nav-icon-pill"
               title="Quick Navigation (Ctrl+K)"
               aria-label="Open Quick Navigation Palette"
             >
-              <Search size={15} />
-              <span>Quick Jump</span>
+              <Search size={14} />
               <kbd>Ctrl K</kbd>
             </button>
 
@@ -92,7 +117,7 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
               title="Preview & Save Resume"
               aria-label="Preview Resume"
             >
-              <FileText size={17} />
+              <FileText size={16} />
               <span>Resume</span>
             </button>
 
@@ -103,7 +128,7 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
 
             <button type="button" onClick={onHireClick} className="btn btn-primary nav-cta">
@@ -115,11 +140,19 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
         <div className="mobile-toggle-group">
           <button
             type="button"
+            onClick={onOpenLivingDock}
+            className={`theme-toggle ${isMorphed ? 'morphed-mobile' : ''}`}
+            aria-label="Open Living UI & Voice Controller"
+          >
+            <SlidersHorizontal size={17} />
+          </button>
+          <button
+            type="button"
             onClick={onOpenCommandPalette}
             className="theme-toggle"
             aria-label="Open Quick Navigation Palette"
           >
-            <Search size={18} />
+            <Search size={17} />
           </button>
           <button
             type="button"
@@ -127,7 +160,7 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
             className="theme-toggle"
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
           >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <button
             type="button"
@@ -136,14 +169,14 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
           >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
+            {isOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
       </div>
 
       <div className={`mobile-menu ${isOpen ? 'open' : ''}`}>
         <ul className="mobile-nav-links">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
@@ -166,7 +199,7 @@ const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommand
                 onOpenResume();
               }}
             >
-              <FileText size={17} /> Preview Resume
+              <FileText size={16} /> Preview Resume
             </button>
             <button
               type="button"

@@ -3,16 +3,16 @@ import { GraduationCap, Award, CheckCircle2, Sparkles } from 'lucide-react';
 import { educationData, certificationsData } from '../data/portfolioData';
 import './Education.css';
 
-const Education = () => {
+const Education = ({ isBand = true, stepNumber = '01' }) => {
   const [selectedCertId, setSelectedCertId] = useState(certificationsData[0].id);
   const activeCert =
     certificationsData.find((c) => c.id === selectedCertId) || certificationsData[0];
 
   return (
-    <section id="education" className="section section-band">
+    <section id="education" className={`section ${isBand ? 'section-band' : ''}`}>
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">01 / Academic Foundation</span>
+          <span className="section-eyebrow">{stepNumber} / Academic Foundation</span>
           <h2 className="section-title">Education &amp; Certifications</h2>
           <p className="section-subtitle">
             Computer Science training spanning UiTM and UTHM, paired with industry certifications in

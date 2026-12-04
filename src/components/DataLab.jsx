@@ -36,7 +36,7 @@ const TABLE_SCHEMAS = [
   },
 ];
 
-const DataLab = ({ onCopy, presetSignal }) => {
+const DataLab = ({ isBand = false, stepNumber = '04', onCopy, presetSignal, onSignal }) => {
   const [isCleaned, setIsCleaned] = useState(false);
   const [activePresetId, setActivePresetId] = useState(SQL_PRESETS[0].id);
   const [sqlText, setSqlText] = useState(SQL_PRESETS[0].sql);
@@ -68,13 +68,15 @@ const DataLab = ({ onCopy, presetSignal }) => {
 
   const handleRunSql = useCallback(() => {
     setCommittedSql(sqlText);
-  }, [sqlText]);
+    onSignal?.('data');
+  }, [sqlText, onSignal]);
 
   const handleSelectPreset = (preset) => {
     setActivePresetId(preset.id);
     setSqlText(preset.sql);
     setCommittedSql(preset.sql);
     setSelectedMetric('');
+    onSignal?.('data');
   };
 
   const handleQuickQueryTable = (tableName) => {
@@ -88,6 +90,7 @@ const DataLab = ({ onCopy, presetSignal }) => {
 
   const handleToggleCleaning = () => {
     setIsCleaned((prev) => !prev);
+    onSignal?.('data');
   };
 
   const handleDownloadCsv = () => {
@@ -141,10 +144,10 @@ const DataLab = ({ onCopy, presetSignal }) => {
     TABLE_SCHEMAS.find((t) => t.name === activeSchemaTable) || TABLE_SCHEMAS[0];
 
   return (
-    <section id="datalab" className="section">
+    <section id="datalab" className={`section ${isBand ? 'section-band' : ''}`}>
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">04 / Live Interactive Workbench</span>
+          <span className="section-eyebrow">{stepNumber} / Live Interactive Workbench</span>
           <h2 className="section-title">In-Browser SQL &amp; Data Cleaning Lab</h2>
           <p className="section-subtitle">
             Don&apos;t just read &ldquo;SQL &amp; Data Cleaning&rdquo; on a badge — test it live.

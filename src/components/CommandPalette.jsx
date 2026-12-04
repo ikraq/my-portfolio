@@ -19,6 +19,8 @@ const CommandPalette = ({
   theme,
   toggleTheme,
   onOpenResume,
+  onOpenLivingDock,
+  onApplyQuickPrompt,
   onCopy,
   onRunConsole,
   onRunLabPreset,
@@ -51,6 +53,46 @@ const CommandPalette = ({
   };
 
   const actions = [
+    {
+      id: 'living-dock',
+      group: 'Living UI',
+      label: 'Open Voice-to-Layout & Living UI Controller (Ctrl+J)',
+      icon: Play,
+      run: () => {
+        onClose();
+        onOpenLivingDock?.();
+      },
+    },
+    {
+      id: 'morph-essentials',
+      group: 'Living UI',
+      label: 'Morph UI: "Strip this down to essentials"',
+      icon: ArrowRight,
+      run: () => {
+        onClose();
+        onApplyQuickPrompt?.('Strip this down to essentials');
+      },
+    },
+    {
+      id: 'morph-editorial',
+      group: 'Living UI',
+      label: 'Morph UI: "Switch to an editorial view"',
+      icon: ArrowRight,
+      run: () => {
+        onClose();
+        onApplyQuickPrompt?.('Switch to an editorial view');
+      },
+    },
+    {
+      id: 'morph-reset',
+      group: 'Living UI',
+      label: 'Morph UI: "Reset layout"',
+      icon: ArrowRight,
+      run: () => {
+        onClose();
+        onApplyQuickPrompt?.('Reset layout');
+      },
+    },
     {
       id: 'hire',
       group: 'Quick Actions',

@@ -419,6 +419,20 @@ button.meta-chip:hover {
   }
 }
 
+.hero-essentials {
+  min-height: auto;
+  padding-top: calc(var(--nav-height) + 42px);
+  padding-bottom: 54px;
+}
+
+.hero-essentials .hero-console {
+  display: none;
+}
+
+.hero-essentials .hero-container {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 @media (max-width: 560px) {
   .hero-actions {
     flex-direction: column;

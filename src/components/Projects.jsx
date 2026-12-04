@@ -19,17 +19,17 @@ const MODULE_ICONS = {
   sdlc: FileCode2,
 };
 
-const Projects = () => {
+const Projects = ({ isBand = true, stepNumber = '03', onSignal }) => {
   const [activeModuleId, setActiveModuleId] = useState(flagshipProject.previewModules[0].id);
   const activeModule =
     flagshipProject.previewModules.find((m) => m.id === activeModuleId) ||
     flagshipProject.previewModules[0];
 
   return (
-    <section id="projects" className="section section-band">
+    <section id="projects" className={`section ${isBand ? 'section-band' : ''}`}>
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">03 / Featured Engineering Work</span>
+          <span className="section-eyebrow">{stepNumber} / Featured Engineering Work</span>
           <h2 className="section-title">Flagship Case Study</h2>
           <p className="section-subtitle">
             Full-stack architecture and automated analytics designed to replace manual academic
@@ -122,7 +122,10 @@ const Projects = () => {
                       role="tab"
                       aria-selected={isActive}
                       className={`module-tab-btn ${isActive ? 'active' : ''}`}
-                      onClick={() => setActiveModuleId(mod.id)}
+                      onClick={() => {
+                        setActiveModuleId(mod.id);
+                        onSignal?.('swe');
+                      }}
                     >
                       <Icon size={15} />
                       <span>{mod.label}</span>

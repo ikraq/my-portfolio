@@ -120,7 +120,7 @@ const DOMAIN_COLOR_MAP = Object.fromEntries(DOMAIN_NODES.map((d) => [d.id, d.col
 
 const NODE_MAP = Object.fromEntries(DOMAIN_NODES.map((d) => [d.id, d]));
 
-const Skills = () => {
+const Skills = ({ isBand = false, stepNumber = '02', onSignal }) => {
   const [activeTrackId, setActiveTrackId] = useState('all');
   const [isolatedDomain, setIsolatedDomain] = useState(null);
   const [hoveredDomain, setHoveredDomain] = useState(null);
@@ -158,20 +158,24 @@ const Skills = () => {
   const handleTrackSelect = (trackId) => {
     setActiveTrackId(trackId);
     setIsolatedDomain(null);
+    if (trackId === 'analyst') onSignal?.('data');
+    else if (trackId === 'swe') onSignal?.('swe');
   };
 
   const handleNodeToggle = (domainId) => {
     setSearchQuery('');
     setIsolatedDomain((prev) => (prev === domainId ? null : domainId));
+    if (domainId === 'Data Science' || domainId === 'Database') onSignal?.('data');
+    else if (domainId === 'Development') onSignal?.('swe');
   };
 
   const focusDomain = hoveredDomain || isolatedDomain;
 
   return (
-    <section id="skills" className="section">
+    <section id="skills" className={`section ${isBand ? 'section-band' : ''}`}>
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">02 / Architecture &amp; Capabilities</span>
+          <span className="section-eyebrow">{stepNumber} / Architecture &amp; Capabilities</span>
           <h2 className="section-title">Interactive Skill Architecture</h2>
           <p className="section-subtitle">
             Switch target role tracks, explore domain dependencies in the topology map, or search

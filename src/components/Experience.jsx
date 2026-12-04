@@ -3,12 +3,12 @@ import { Briefcase, MapPin, Calendar, FileText, ArrowRight, CheckCircle2, Globe 
 import { experienceData, profileData } from '../data/portfolioData';
 import './Experience.css';
 
-const Experience = ({ onOpenResume, onHireClick }) => {
+const Experience = ({ isBand = true, stepNumber = '05', onOpenResume, onHireClick }) => {
   return (
-    <section id="experience" className="section section-band">
+    <section id="experience" className={`section ${isBand ? 'section-band' : ''}`}>
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">05 / Industry Exposure</span>
+          <span className="section-eyebrow">{stepNumber} / Industry Exposure</span>
           <h2 className="section-title">Experience &amp; Readiness</h2>
           <p className="section-subtitle">
             Hands-on university database and operations internship paired with full readiness for a
