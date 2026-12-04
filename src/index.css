@@ -233,7 +233,7 @@ textarea:focus-visible {
 
 .narrative-shell.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Living Layout Morph Indicator Strip */
@@ -301,7 +301,8 @@ textarea:focus-visible {
 }
 
 .section {
-  padding: var(--section-pad) 0;
+  padding: max(var(--section-pad), 96px) 0 var(--section-pad);
+  scroll-margin-top: calc(var(--nav-height) + 20px);
   position: relative;
   transition: padding 0.3s var(--spring-ease);
 }

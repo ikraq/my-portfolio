@@ -90,10 +90,10 @@ function App() {
 
       const candidates = ['home', ...visibleSectionIds];
       let current = 'home';
-      const offset = 150;
+      const offset = 160;
       for (const id of candidates) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop - offset <= scrollTop) {
+        if (el && el.getBoundingClientRect().top <= offset) {
           current = id;
         }
       }
