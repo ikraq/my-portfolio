@@ -21,6 +21,7 @@ const CommandPalette = ({
   onOpenResume,
   onCopy,
   onRunConsole,
+  onRunLabPreset,
   onHireClick,
 }) => {
   const [query, setQuery] = useState('');
@@ -82,6 +83,26 @@ const CommandPalette = ({
       },
     },
     {
+      id: 'sql-risk-lab',
+      group: 'SQL & Data Lab',
+      label: 'Execute Live SAKT Academic Risk SQL Query',
+      icon: Play,
+      run: () => {
+        onClose();
+        onRunLabPreset?.('risk-detection');
+      },
+    },
+    {
+      id: 'sql-dirty-lab',
+      group: 'SQL & Data Lab',
+      label: 'Inspect Dirty Data Audit in Live SQL Lab',
+      icon: Play,
+      run: () => {
+        onClose();
+        onRunLabPreset?.('anomaly-audit');
+      },
+    },
+    {
       id: 'copy-email',
       group: 'Contact',
       label: `Copy Email (${profileData.email})`,
@@ -134,6 +155,7 @@ const CommandPalette = ({
     { id: 'nav-edu', group: 'Sections', label: 'Go to Education & Certifications', icon: ArrowRight, run: () => jumpTo('education') },
     { id: 'nav-skills', group: 'Sections', label: 'Go to Technical Skills', icon: ArrowRight, run: () => jumpTo('skills') },
     { id: 'nav-projects', group: 'Sections', label: 'Go to Flagship Project (SAKT)', icon: ArrowRight, run: () => jumpTo('projects') },
+    { id: 'nav-datalab', group: 'Sections', label: 'Go to In-Browser SQL & Data Cleaning Lab', icon: ArrowRight, run: () => jumpTo('datalab') },
     { id: 'nav-exp', group: 'Sections', label: 'Go to Experience & Strengths', icon: ArrowRight, run: () => jumpTo('experience') },
   ];
 

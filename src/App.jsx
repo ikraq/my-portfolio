@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import Education from './components/Education';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import DataLab from './components/DataLab';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import ResumeModal from './components/ResumeModal';
@@ -13,7 +14,7 @@ import BrandMark from './components/BrandMark';
 import { profileData } from './data/portfolioData';
 import './index.css';
 
-const SECTION_IDS = ['home', 'education', 'skills', 'projects', 'experience', 'contact'];
+const SECTION_IDS = ['home', 'education', 'skills', 'projects', 'datalab', 'experience', 'contact'];
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -30,6 +31,7 @@ function App() {
   const [toastMessage, setToastMessage] = useState('');
   const [runSignal, setRunSignal] = useState(0);
   const [hireSignal, setHireSignal] = useState(0);
+  const [labSignal, setLabSignal] = useState({ id: 'risk-detection', seq: 0 });
 
   const showToast = useCallback((message) => {
     setToastMessage(message);
@@ -136,6 +138,7 @@ function App() {
         <Education />
         <Skills />
         <Projects />
+        <DataLab onCopy={handleCopy} presetSignal={labSignal} />
         <Experience
           onOpenResume={() => setIsResumeOpen(true)}
           onHireClick={handleHireClick}
@@ -204,6 +207,10 @@ function App() {
         onOpenResume={() => setIsResumeOpen(true)}
         onCopy={handleCopy}
         onRunConsole={() => setRunSignal((n) => n + 1)}
+        onRunLabPreset={(id) => {
+          setLabSignal((prev) => ({ id, seq: prev.seq + 1 }));
+          document.getElementById('datalab')?.scrollIntoView({ behavior: 'smooth' });
+        }}
         onHireClick={handleHireClick}
       />
 

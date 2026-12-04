@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   ArrowRight,
   Check,
@@ -11,6 +11,7 @@ import {
   Database,
   Layers,
 } from 'lucide-react';
+import DataConstellation from './DataConstellation';
 import { profileData, skillsData, certificationsData } from '../data/portfolioData';
 import './Hero.css';
 
@@ -51,6 +52,22 @@ const Hero = ({ onHireClick, onOpenResume, onCopy, runSignal }) => {
   const [activeTab, setActiveTab] = useState('python');
   const [copiedCode, setCopiedCode] = useState(false);
   const [hasExecuted, setHasExecuted] = useState(false);
+  const pointerRef = useRef({ x: 0, y: 0, active: false });
+  const sectionRef = useRef(null);
+
+  const handlePointerMove = (e) => {
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    pointerRef.current = {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    };
+  };
+
+  const handlePointerLeave = () => {
+    pointerRef.current = { ...pointerRef.current, active: false };
+  };
 
   React.useEffect(() => {
     if (runSignal > 0) {
@@ -78,7 +95,14 @@ const Hero = ({ onHireClick, onOpenResume, onCopy, runSignal }) => {
   };
 
   return (
-    <section id="home" className="hero-section section">
+    <section
+      id="home"
+      ref={sectionRef}
+      className="hero-section section"
+      onMouseMove={handlePointerMove}
+      onMouseLeave={handlePointerLeave}
+    >
+      <DataConstellation pointerRef={pointerRef} />
       <div className="hero-ambient" aria-hidden="true">
         <div className="ambient-orb orb-1" />
         <div className="ambient-orb orb-2" />

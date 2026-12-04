@@ -5,10 +5,10 @@ import './Experience.css';
 
 const Experience = ({ onOpenResume, onHireClick }) => {
   return (
-    <section id="experience" className="section">
+    <section id="experience" className="section section-band">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">04 / Industry Exposure</span>
+          <span className="section-eyebrow">05 / Industry Exposure</span>
           <h2 className="section-title">Experience &amp; Readiness</h2>
           <p className="section-subtitle">
             Hands-on university database and operations internship paired with full readiness for a

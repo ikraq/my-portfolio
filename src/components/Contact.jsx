@@ -86,10 +86,10 @@ const Contact = ({ onCopy, hireSignal }) => {
   };
 
   return (
-    <section id="contact" className="section section-band">
+    <section id="contact" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">05 / Get In Touch</span>
+          <span className="section-eyebrow">06 / Get In Touch</span>
           <h2 className="section-title">Let&apos;s Connect</h2>
           <p className="section-subtitle">
             Seeking a 6-month industrial training placement ({profileData.internshipPeriod}) in
