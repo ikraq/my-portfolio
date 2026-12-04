@@ -12,6 +12,7 @@ import ResumeModal from './components/ResumeModal';
 import CommandPalette from './components/CommandPalette';
 import LivingUIDock from './components/LivingUIDock';
 import NarrativeSection from './components/NarrativeSection';
+import FuturisticStageCanvas from './components/FuturisticStageCanvas';
 import BrandMark from './components/BrandMark';
 import { profileData } from './data/portfolioData';
 import {
@@ -255,6 +256,12 @@ function App() {
 
   return (
     <div className="App">
+      <FuturisticStageCanvas
+        activeSection={activeSection}
+        layoutMode={layoutMode}
+        theme={theme}
+        dataMood={resolvedMood.dataMood}
+      />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

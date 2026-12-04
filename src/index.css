@@ -3,7 +3,8 @@
 :root {
   --bg-primary: #f8fafc;
   --bg-secondary: #f1f5f9;
-  --bg-surface: #ffffff;
+  --bg-band-glass: rgba(241, 245, 249, 0.58);
+  --bg-surface: rgba(255, 255, 255, 0.9);
   --bg-elevated: #ffffff;
   --bg-glass: rgba(248, 250, 252, 0.84);
   --bg-code: #0f172a;
@@ -43,7 +44,8 @@
 [data-theme='dark'] {
   --bg-primary: #060911;
   --bg-secondary: #0b101d;
-  --bg-surface: #0f1625;
+  --bg-band-glass: rgba(11, 16, 29, 0.56);
+  --bg-surface: rgba(15, 22, 37, 0.88);
   --bg-elevated: #141d30;
   --bg-glass: rgba(6, 9, 17, 0.8);
   --bg-code: #090e1a;
@@ -71,7 +73,8 @@
 [data-theme='dark'][data-mood='midnight'] {
   --bg-primary: #0b0a0e;
   --bg-secondary: #121017;
-  --bg-surface: #181520;
+  --bg-band-glass: rgba(18, 16, 23, 0.6);
+  --bg-surface: rgba(24, 21, 32, 0.9);
   --bg-elevated: #211d2b;
   --bg-glass: rgba(11, 10, 14, 0.84);
   --bg-code: #0f0d15;
@@ -300,6 +303,21 @@ textarea:focus-visible {
   transition: max-width 0.35s var(--spring-ease);
 }
 
+.futuristic-stage-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 .section {
   padding: max(var(--section-pad), 96px) 0 var(--section-pad);
   scroll-margin-top: calc(var(--nav-height) + 20px);
@@ -308,7 +326,9 @@ textarea:focus-visible {
 }
 
 .section-band {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-band-glass);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
 }
@@ -357,6 +377,8 @@ textarea:focus-visible {
 
 .surface-card {
   background-color: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   padding: var(--card-pad);
