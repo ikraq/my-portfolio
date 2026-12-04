@@ -23,27 +23,6 @@ const SUBJECT_OPTIONS = [
   { id: 'General Inquiry', short: 'General' },
 ];
 
-const INTERNSHIP_PHASES = [
-  {
-    id: 'phase-1',
-    span: 'Aug – Sep 2026',
-    title: 'Phase 1 · Onboarding & Data Systems',
-    detail: 'Ramp up on codebase architecture, SQL pipelines, and team standards.',
-  },
-  {
-    id: 'phase-2',
-    span: 'Oct – Nov 2026',
-    title: 'Phase 2 · Production Delivery & Analytics',
-    detail: 'Ship tested software features, data cleaning flows, and KPI dashboards.',
-  },
-  {
-    id: 'phase-3',
-    span: 'Dec 2026 – Jan 2027',
-    title: 'Phase 3 · Optimization & Handover',
-    detail: 'Complete SRS/UML documentation, edge-case hardening, and UTHM evaluation.',
-  },
-];
-
 function getMalaysiaTimeString() {
   try {
     return new Intl.DateTimeFormat('en-MY', {
@@ -64,7 +43,6 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     subject: 'Internship Opportunity',
     message: '',
   });
-  const [activePhaseId, setActivePhaseId] = useState(INTERNSHIP_PHASES[0].id);
   const [composerTab, setComposerTab] = useState('write');
   const [submittedDraft, setSubmittedDraft] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
@@ -143,9 +121,6 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     );
   };
 
-  const activePhase =
-    INTERNSHIP_PHASES.find((p) => p.id === activePhaseId) || INTERNSHIP_PHASES[0];
-
   return (
     <section id="contact" className={`section ${isBand ? 'section-band' : ''}`}>
       <div className="container">
@@ -159,43 +134,21 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
         </div>
 
         <div className="contact-clean-grid">
-          {/* Left Column: Calm Editorial Intro + Clean Unified Channel List */}
-          <div className="contact-left-col">
-            <div className="availability-header-block">
-              <div className="availability-meta-row">
-                <span className="radar-live-badge">
-                  <span className="badge-dot" /> Available Aug 2026 – Jan 2027
-                </span>
-                <span className="radar-clock">
-                  <Clock size={13} /> {malaysiaTime} MYT
-                </span>
-              </div>
-
-              <div className="phase-switcher" role="tablist" aria-label="Internship milestones">
-                {INTERNSHIP_PHASES.map((phase) => (
-                  <button
-                    key={phase.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activePhase.id === phase.id}
-                    className={`phase-tab ${activePhase.id === phase.id ? 'active' : ''}`}
-                    onClick={() => setActivePhaseId(phase.id)}
-                  >
-                    {phase.span}
-                  </button>
-                ))}
-              </div>
-
-              <div className="phase-summary" role="tabpanel">
-                <strong>{activePhase.title}</strong>
-                <p>{activePhase.detail}</p>
-              </div>
+          {/* Left Column: Clean Unified Direct Channels Card */}
+          <div className="surface-card channels-unified-card">
+            <div className="channels-card-header">
+              <span className="radar-live-badge">
+                <span className="badge-dot" /> Open for Aug 2026 Placement
+              </span>
+              <span className="radar-clock">
+                <Clock size={13} /> {malaysiaTime} MYT
+              </span>
             </div>
 
-            <div className="surface-card channels-unified-card">
+            <div className="channels-rows-group">
               <div className="channel-row">
                 <div className="channel-left">
-                  <Mail size={17} className="channel-icon" />
+                  <Mail size={18} className="channel-icon" />
                   <div>
                     <span className="channel-label">Email</span>
                     <a href={`mailto:${profileData.email}`} className="channel-value">
@@ -218,7 +171,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
 
               <div className="channel-row">
                 <div className="channel-left">
-                  <MessageSquare size={17} className="channel-icon channel-icon-emerald" />
+                  <MessageSquare size={18} className="channel-icon channel-icon-emerald" />
                   <div>
                     <span className="channel-label">Phone / WhatsApp</span>
                     <a href={profileData.phoneHref} className="channel-value">
@@ -258,8 +211,8 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                 <div className="channel-left">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="17"
-                    height="17"
+                    width="18"
+                    height="18"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -296,7 +249,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
 
               <div className="channel-row">
                 <div className="channel-left">
-                  <MapPin size={17} className="channel-icon" />
+                  <MapPin size={18} className="channel-icon" />
                   <div>
                     <span className="channel-label">Location</span>
                     <span className="channel-value">Kluang / Batu Pahat, Johor</span>

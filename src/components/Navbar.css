@@ -9,7 +9,11 @@
   background-color: transparent;
 }
 
-.navbar-scrolled {
+.navbar.navbar-scrolled {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
 
