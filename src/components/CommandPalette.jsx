@@ -96,7 +96,7 @@ const CommandPalette = ({
     {
       id: 'hire',
       group: 'Quick Actions',
-      label: 'Hire Ikraq for Internship (Jump to Contact Form)',
+      label: 'Get in Touch with Ikraq (Jump to Contact Form)',
       icon: ArrowRight,
       run: () => {
         onClose();

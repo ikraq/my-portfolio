@@ -120,7 +120,7 @@ const Navbar = ({
             </button>
 
             <button type="button" onClick={onHireClick} className="btn btn-primary nav-cta">
-              Hire as Intern
+              Hire Me
             </button>
           </div>
         </div>
@@ -197,7 +197,7 @@ const Navbar = ({
                 onHireClick();
               }}
             >
-              Hire as Intern
+              Hire Me
             </button>
           </li>
         </ul>

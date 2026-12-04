@@ -75,7 +75,7 @@ const ResumeModal = ({ isOpen, onClose, onCopy }) => {
               </a>
             </div>
             <div className="resume-doc-availability">
-              Seeking {profileData.internshipDuration}: <strong>{profileData.internshipPeriod}</strong>
+              Focus: <strong>{profileData.availabilityStatus}</strong>
             </div>
           </header>
 

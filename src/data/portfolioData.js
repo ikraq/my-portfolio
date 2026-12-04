@@ -11,10 +11,9 @@ export const profileData = {
   phoneHref: 'tel:+60172728387',
   githubUrl: 'https://github.com/ikraq',
   githubHandle: 'github.com/ikraq',
-  internshipPeriod: '3 Aug 2026 – 15 Jan 2027',
-  internshipDuration: '6-Month Industrial Training',
+  availabilityStatus: 'Open to Software Engineering & Data Roles',
   summary:
-    'Final-year Software Engineering student at Universiti Tun Hussein Onn Malaysia (UTHM) with a strong focus on Data Analytics and Data Science. Experienced in data analysis, database management, machine learning, and developing data-driven solutions using SQL, Python, React, and PostgreSQL.',
+    'Software Engineering student at Universiti Tun Hussein Onn Malaysia (UTHM) with a strong focus on Data Analytics and Data Science. Experienced in data analysis, database management, machine learning, and developing data-driven solutions using SQL, Python, React, and PostgreSQL.',
 };
 
 export const educationData = [

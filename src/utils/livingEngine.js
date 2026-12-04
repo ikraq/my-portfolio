@@ -87,11 +87,11 @@ export function detectCircadianContext(hour = new Date().getHours()) {
 export function getAdaptiveHeroCopy(layoutMode, urgencyMode = false) {
   if (urgencyMode || layoutMode === 'essentials') {
     return {
-      eyebrow: 'Available 3 Aug 2026 – 15 Jan 2027 • Decluttered Executive View',
+      eyebrow: 'Open to Software Eng & Data Roles • Executive View',
       headlineLead: 'Ready to ship software &',
       headlineAccent: 'measurable data value.',
       subtitleLead:
-        'Mohamad Ikraq Izhar — Final-year UTHM Software Engineering student (CGPA 3.29) prepared for a 6-month industrial training placement.',
+        'Mohamad Ikraq Izhar — UTHM Software Engineering (CGPA 3.29) specializing in SQL, Python, Data Analytics, and React/PostgreSQL systems.',
       primaryCta: 'Jump to Resume & Contact',
     };
   }
@@ -126,11 +126,11 @@ export function getAdaptiveHeroCopy(layoutMode, urgencyMode = false) {
     };
   }
   return {
-    eyebrow: 'Seeking 6-Month Internship (3 Aug 2026 – 15 Jan 2027)',
+    eyebrow: 'Open for Software Engineering & Data Roles',
     headlineLead: 'Building data-driven software with',
     headlineAccent: 'analytical precision.',
     subtitleLead:
-      'Final-year Software Engineering student at Universiti Tun Hussein Onn Malaysia (UTHM) specializing in Data Analytics, Data Science, and Full-Stack Development.',
+      'Software Engineering student at Universiti Tun Hussein Onn Malaysia (UTHM) specializing in Data Analytics, Data Science, and Full-Stack Development.',
     primaryCta: 'Explore SAKT Project',
   };
 }

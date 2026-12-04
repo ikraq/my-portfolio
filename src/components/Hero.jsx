@@ -19,7 +19,7 @@ const CODE_TABS = [
     id: 'python',
     filename: 'profile.py',
     icon: Terminal,
-    raw: `import pandas as pd\n\ncandidate = {\n    "name": "Mohamad Ikraq Izhar",\n    "university": "UTHM (CGPA 3.29)",\n    "focus": ["Data Analytics", "Data Science", "Full Stack"],\n    "stack": ["Python", "SQL", "PostgreSQL", "React", "SAS", "Power BI"],\n    "internship": "3 Aug 2026 - 15 Jan 2027",\n}\n\ndef readiness_summary(profile):\n    return f"{profile['name']} ready for {profile['internship']}"`,
+    raw: `import pandas as pd\n\ncandidate = {\n    "name": "Mohamad Ikraq Izhar",\n    "university": "UTHM (CGPA 3.29)",\n    "focus": ["Data Analytics", "Data Science", "Full Stack"],\n    "stack": ["Python", "SQL", "PostgreSQL", "React", "SAS", "Power BI"],\n    "status": "Open to SWE & Data Roles",\n}\n\ndef readiness_summary(profile):\n    return f"{profile['name']} | {profile['status']}"`,
   },
   {
     id: 'sql',
@@ -72,7 +72,7 @@ const Hero = ({
   const handleCopyCode = async () => {
     const textToCopy =
       activeTab === 'output'
-        ? `Candidate: ${profileData.fullName}\nUTHM CGPA: 3.29 | UiTM CGPA: 3.07\nFocus: Data Analytics, Data Science & Software Engineering\nAvailability: ${profileData.internshipPeriod}`
+        ? `Candidate: ${profileData.fullName}\nUTHM CGPA: 3.29 | UiTM CGPA: 3.07\nFocus: Data Analytics, Data Science & Software Engineering\nStatus: ${profileData.availabilityStatus}`
         : currentScript.raw;
 
     await onCopy(textToCopy, 'Code snippet copied to clipboard');
@@ -96,7 +96,7 @@ const Hero = ({
           : '#projects';
 
   const copy = adaptiveCopy || {
-    eyebrow: `Seeking 6-Month Internship (${profileData.internshipPeriod})`,
+    eyebrow: profileData.availabilityStatus,
     headlineLead: 'Building data-driven software with',
     headlineAccent: 'analytical precision.',
     subtitleLead: profileData.summary,
@@ -119,7 +119,7 @@ const Hero = ({
             type="button"
             className="hero-badge"
             onClick={onHireClick}
-            title="Jump to contact form for internship opportunities"
+            title="Jump to contact form"
           >
             <span className="badge-dot" />
             <span>{copy.eyebrow}</span>
@@ -132,8 +132,8 @@ const Hero = ({
           </h1>
 
           <p className="hero-identity">
-            Hi, I&apos;m <strong>{profileData.shortName}</strong> — Final-year Software
-            Engineering student at <strong>{profileData.university}</strong>.
+            Hi, I&apos;m <strong>{profileData.shortName}</strong> — Software Engineering &amp;
+            Data Analytics at <strong>{profileData.university}</strong>.
           </p>
 
           <p className="hero-description">{copy.subtitleLead}</p>
@@ -143,7 +143,7 @@ const Hero = ({
               {copy.primaryCta} <ArrowRight size={17} />
             </a>
             <button type="button" onClick={onHireClick} className="btn btn-outline hero-btn">
-              Hire Me for Internship
+              Get in Touch
             </button>
             <button
               type="button"
@@ -267,10 +267,10 @@ const Hero = ({
                   {'  '}<span className="tok-str">&quot;university&quot;</span>: <span className="tok-str">&quot;UTHM (CGPA 3.29)&quot;</span>,{'\n'}
                   {'  '}<span className="tok-str">&quot;focus&quot;</span>: [<span className="tok-str">&quot;Data Analytics&quot;</span>, <span className="tok-str">&quot;Data Science&quot;</span>],{'\n'}
                   {'  '}<span className="tok-str">&quot;stack&quot;</span>: [<span className="tok-str">&quot;Python&quot;</span>, <span className="tok-str">&quot;SQL&quot;</span>, <span className="tok-str">&quot;PostgreSQL&quot;</span>, <span className="tok-str">&quot;React&quot;</span>],{'\n'}
-                  {'  '}<span className="tok-str">&quot;internship&quot;</span>: <span className="tok-str">&quot;3 Aug 2026 - 15 Jan 2027&quot;</span>,{'\n'}
+                  {'  '}<span className="tok-str">&quot;status&quot;</span>: <span className="tok-str">&quot;Open to SWE &amp; Data Roles&quot;</span>,{'\n'}
                   {'}'}{'\n\n'}
                   <span className="tok-kw">def</span> <span className="tok-fn">readiness_summary</span>(profile):{'\n'}
-                  {'    '}<span className="tok-kw">return</span> <span className="tok-str">f&quot;{'{profile[\'name\']}'} ready for {'{profile[\'internship\']}'}&quot;</span>
+                  {'    '}<span className="tok-kw">return</span> <span className="tok-str">f&quot;{'{profile[\'name\']}'} | {'{profile[\'status\']}'}&quot;</span>
                 </code>
               </pre>
             )}
@@ -333,7 +333,7 @@ const Hero = ({
           </div>
 
           <div className="console-footer">
-            <span>Status: Ready for 6-month Industrial Training</span>
+            <span>Status: Ready for Software &amp; Data Impact</span>
             <span>Batu Pahat / Kluang, Johor</span>
           </div>
         </div>

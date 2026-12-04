@@ -17,7 +17,7 @@ import { profileData } from '../data/portfolioData';
 import './Contact.css';
 
 const SUBJECT_OPTIONS = [
-  { id: 'Internship Opportunity', short: 'Internship' },
+  { id: 'Career Opportunity', short: 'Career / Role' },
   { id: 'Data Analytics Role', short: 'Data Analytics' },
   { id: 'Software Engineering Role', short: 'Software Eng' },
   { id: 'General Inquiry', short: 'General' },
@@ -40,7 +40,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'Internship Opportunity',
+    subject: 'Career Opportunity',
     message: '',
   });
   const [composerTab, setComposerTab] = useState('write');
@@ -58,7 +58,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     if (hireSignal > 0) {
       setSubmittedDraft(null);
       setComposerTab('write');
-      setFormData((prev) => ({ ...prev, subject: 'Internship Opportunity' }));
+      setFormData((prev) => ({ ...prev, subject: 'Career Opportunity' }));
       setTimeout(() => {
         nameInputRef.current?.focus();
       }, 350);
@@ -80,7 +80,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     const text =
       formData.subject === 'General Inquiry'
         ? `Hi Mohamad Ikraq,\n\nI visited your portfolio and would like to connect regarding a collaboration or engineering opportunity.\n\n${senderGreet}`
-        : `Hi Mohamad Ikraq,\n\nWe reviewed your portfolio and would like to discuss a 6-month ${formData.subject} (${profileData.internshipPeriod}) with our team. When are you available for a quick intro call?\n\n${senderGreet}`;
+        : `Hi Mohamad Ikraq,\n\nWe reviewed your portfolio and would like to discuss a ${formData.subject} with our team. When are you available for a quick intro call?\n\n${senderGreet}`;
     setFormData((prev) => ({ ...prev, message: text }));
     setComposerTab('write');
   };
@@ -128,8 +128,8 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
           <span className="section-eyebrow">{stepNumber} / Direct Dispatch</span>
           <h2 className="section-title">Let&apos;s Connect</h2>
           <p className="section-subtitle">
-            Available for a 6-month industrial training placement ({profileData.internshipPeriod})
-            in Data Analytics, Data Science, or Software Engineering.
+            Open to opportunities in Data Analytics, Data Science, and Software Engineering. Reach
+            out directly below.
           </p>
         </div>
 
@@ -138,7 +138,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
           <div className="surface-card channels-unified-card">
             <div className="channels-card-header">
               <span className="radar-live-badge">
-                <span className="badge-dot" /> Open for Aug 2026 Placement
+                <span className="badge-dot" /> Open to Opportunities
               </span>
               <span className="radar-clock">
                 <Clock size={13} /> {malaysiaTime} MYT
@@ -367,7 +367,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     setFormData({
                       name: '',
                       email: '',
-                      subject: 'Internship Opportunity',
+                      subject: 'Career Opportunity',
                       message: '',
                     });
                   }}
@@ -488,7 +488,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    placeholder="Share your internship role details or click 'Use Starter Note'..."
+                    placeholder="Share your role or project details, or click 'Use Starter Note'..."
                   />
                 </div>
 

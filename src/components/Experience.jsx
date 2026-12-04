@@ -1,6 +1,6 @@
 import React from 'react';
 import { Briefcase, MapPin, Calendar, FileText, ArrowRight, CheckCircle2, Globe } from 'lucide-react';
-import { experienceData, profileData } from '../data/portfolioData';
+import { experienceData } from '../data/portfolioData';
 import './Experience.css';
 
 const Experience = ({ isBand = true, stepNumber = '05', onOpenResume, onHireClick }) => {
@@ -11,8 +11,8 @@ const Experience = ({ isBand = true, stepNumber = '05', onOpenResume, onHireClic
           <span className="section-eyebrow">{stepNumber} / Industry Exposure</span>
           <h2 className="section-title">Experience &amp; Readiness</h2>
           <p className="section-subtitle">
-            Hands-on university database and operations internship paired with full readiness for a
-            6-month industrial training placement.
+            Hands-on university database and operations internship paired with full-stack and
+            data analytics project delivery.
           </p>
         </div>
 
@@ -58,14 +58,14 @@ const Experience = ({ isBand = true, stepNumber = '05', onOpenResume, onHireClic
 
           <aside className="surface-card readiness-card">
             <div className="readiness-pill">
-              <span className="badge-dot" /> Available for Industrial Training
+              <span className="badge-dot" /> Open to Engineering &amp; Data Roles
             </div>
 
-            <h3>Next Target Role (2026–2027)</h3>
+            <h3>Target Focus &amp; Core Strengths</h3>
             <p className="readiness-desc">
-              Actively looking for a <strong>{profileData.internshipDuration}</strong> placement from{' '}
-              <strong>{profileData.internshipPeriod}</strong> in Data Analytics, Data Science, or
-              Software Engineering teams.
+              Available for opportunities in <strong>Data Analytics</strong>,{' '}
+              <strong>Data Science</strong>, and <strong>Software Engineering</strong> teams —
+              combining React/PostgreSQL delivery with analytical discipline.
             </p>
 
             <div className="readiness-facts">
@@ -87,7 +87,7 @@ const Experience = ({ isBand = true, stepNumber = '05', onOpenResume, onHireClic
 
             <div className="readiness-actions">
               <button type="button" onClick={onHireClick} className="btn btn-primary">
-                Discuss Internship Role <ArrowRight size={16} />
+                Discuss Opportunity <ArrowRight size={16} />
               </button>
               <button type="button" onClick={onOpenResume} className="btn btn-outline">
                 <FileText size={16} /> View Printable Resume
