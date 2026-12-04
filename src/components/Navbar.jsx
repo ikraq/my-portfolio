@@ -1,77 +1,175 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun, Code2 } from 'lucide-react';
+import { Menu, X, Moon, Sun, Code2, Search, FileText } from 'lucide-react';
 import './Navbar.css';
 
-const Navbar = ({ theme, toggleTheme }) => {
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const Navbar = ({ theme, toggleTheme, activeSection, onOpenResume, onOpenCommandPalette, onHireClick }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Education', href: '#education' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-  ];
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
+  const handleNavClick = (sectionId) => {
+    setIsOpen(false);
+    const el = document.getElementById(sectionId);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <nav className={`navbar ${scrolled ? 'glass' : ''}`}>
+    <nav className={`navbar ${scrolled ? 'glass navbar-scrolled' : ''}`} aria-label="Primary Navigation">
       <div className="container nav-container">
-        <a href="#home" className="logo">
-          <Code2 className="logo-icon" />
-          <span>Ikraq.</span>
+        <a href="#home" className="logo" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>
+          <span className="logo-mark">
+            <Code2 size={18} />
+          </span>
+          <span className="logo-text">Ikraq<span>.</span></span>
         </a>
 
-        {/* Desktop Nav */}
         <div className="desktop-menu">
           <ul className="nav-links">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <a href={link.href}>{link.name}</a>
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={activeSection === item.id ? 'active' : ''}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item.id);
+                  }}
+                >
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>
-          
-          <button onClick={toggleTheme} className="theme-toggle" aria-label="Toggle Theme">
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          
-          <a href="#contact" className="btn btn-primary">Hire as Intern</a>
+
+          <div className="nav-actions">
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              className="nav-icon-pill"
+              title="Quick Navigation (Ctrl+K)"
+              aria-label="Open Quick Navigation Palette"
+            >
+              <Search size={15} />
+              <span>Quick Jump</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="nav-icon-btn"
+              title="Preview & Save Resume"
+              aria-label="Preview Resume"
+            >
+              <FileText size={17} />
+              <span>Resume</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="theme-toggle"
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
+            <button type="button" onClick={onHireClick} className="btn btn-primary nav-cta">
+              Hire as Intern
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <div className="mobile-toggle-group">
-          <button onClick={toggleTheme} className="theme-toggle mobile-theme" aria-label="Toggle Theme">
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            className="theme-toggle"
+            aria-label="Open Quick Navigation Palette"
+          >
+            <Search size={18} />
           </button>
-          <button className="mobile-menu-btn" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
       <div className={`mobile-menu ${isOpen ? 'open' : ''}`}>
         <ul className="mobile-nav-links">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href} onClick={() => setIsOpen(false)}>
-                {link.name}
+          {NAV_ITEMS.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className={activeSection === item.id ? 'active' : ''}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(item.id);
+                }}
+              >
+                {item.label}
               </a>
             </li>
           ))}
-          <li>
-            <a href="#contact" className="btn btn-primary mobile-btn" onClick={() => setIsOpen(false)}>
+          <li className="mobile-menu-actions">
+            <button
+              type="button"
+              className="btn btn-outline mobile-btn"
+              onClick={() => {
+                setIsOpen(false);
+                onOpenResume();
+              }}
+            >
+              <FileText size={17} /> Preview Resume
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary mobile-btn"
+              onClick={() => {
+                setIsOpen(false);
+                onHireClick();
+              }}
+            >
               Hire as Intern
-            </a>
+            </button>
           </li>
         </ul>
       </div>

@@ -1,73 +1,168 @@
 import React, { useState } from 'react';
-import { Code, Database, LineChart, Wrench, Server } from 'lucide-react';
+import {
+  Code,
+  Database,
+  LineChart,
+  Wrench,
+  Server,
+  Users,
+  Search,
+  X,
+  ArrowRight,
+  Sparkles,
+} from 'lucide-react';
+import { skillCategories, skillsData } from '../data/portfolioData';
 import './Skills.css';
+
+const CATEGORY_ICONS = {
+  All: null,
+  'Data Science': LineChart,
+  Development: Code,
+  Database: Database,
+  Networking: Server,
+  Tools: Wrench,
+  'Soft Skills': Users,
+};
 
 const Skills = () => {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSkill, setSelectedSkill] = useState(skillsData[0]);
 
-  const categories = [
-    { name: 'All', icon: null },
-    { name: 'Data Science', icon: <LineChart size={18} /> },
-    { name: 'Development', icon: <Code size={18} /> },
-    { name: 'Database', icon: <Database size={18} /> },
-    { name: 'Networking', icon: <Server size={18} /> },
-    { name: 'Tools', icon: <Wrench size={18} /> }
-  ];
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const allSkills = [
-    { name: 'React', level: 85, category: 'Development' },
-    { name: 'JavaScript / TypeScript', level: 80, category: 'Development' },
-    { name: 'Java', level: 75, category: 'Development' },
-    { name: 'HTML / CSS', level: 90, category: 'Development' },
-    { name: 'PHP / C', level: 70, category: 'Development' },
-    
-    { name: 'Data Analysis & Cleaning', level: 85, category: 'Data Science' },
-    { name: 'Data Modelling', level: 80, category: 'Data Science' },
-    { name: 'SAS', level: 75, category: 'Data Science' },
-    { name: 'Power BI', level: 80, category: 'Data Science' },
+  const filteredSkills = skillsData.filter((skill) => {
+    const matchesCategory = activeCategory === 'All' || skill.category === activeCategory;
+    const matchesSearch =
+      !normalizedQuery ||
+      skill.name.toLowerCase().includes(normalizedQuery) ||
+      skill.context.toLowerCase().includes(normalizedQuery) ||
+      skill.category.toLowerCase().includes(normalizedQuery);
+    return matchesCategory && matchesSearch;
+  });
 
-    { name: 'PostgreSQL', level: 85, category: 'Database' },
-    { name: 'MySQL', level: 80, category: 'Database' },
-    { name: 'Database Design', level: 85, category: 'Database' },
+  const getCategoryCount = (catId) =>
+    catId === 'All'
+      ? skillsData.length
+      : skillsData.filter((s) => s.category === catId).length;
 
-    { name: 'Network Design & Config', level: 75, category: 'Networking' },
-    { name: 'Hardware Troubleshooting', level: 80, category: 'Networking' },
-
-    { name: 'Git & GitHub', level: 85, category: 'Tools' },
-    { name: 'VS Code', level: 90, category: 'Tools' },
-    { name: 'Cisco Packet Tracer', level: 80, category: 'Tools' },
-    { name: 'Canva', level: 90, category: 'Tools' }
-  ];
-
-  const filteredSkills = activeCategory === 'All' 
-    ? allSkills 
-    : allSkills.filter(skill => skill.category === activeCategory);
+  const handleCategoryChange = (catId) => {
+    setActiveCategory(catId);
+    const nextList =
+      catId === 'All' ? skillsData : skillsData.filter((s) => s.category === catId);
+    if (nextList.length > 0 && (!selectedSkill || (catId !== 'All' && selectedSkill.category !== catId))) {
+      setSelectedSkill(nextList[0]);
+    }
+  };
 
   return (
     <section id="skills" className="section">
       <div className="container">
-        <h2 className="section-title">Technical Skills</h2>
-        
-        <div className="skills-filter">
-          {categories.map((cat) => (
-            <button 
-              key={cat.name} 
-              className={`filter-btn ${activeCategory === cat.name ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat.name)}
-            >
-              {cat.icon}
-              {cat.name}
-            </button>
-          ))}
+        <div className="section-header">
+          <span className="section-eyebrow">02 / Technical Stack</span>
+          <h2 className="section-title">Skills &amp; Capabilities</h2>
+          <p className="section-subtitle">
+            Filter by engineering domain or click any skill to inspect how I apply it across data
+            analytics, database design, and full-stack software projects.
+          </p>
         </div>
 
-        <div className="skills-grid">
-          {filteredSkills.map((skill, index) => (
-            <div className="skill-card card" key={`${skill.name}-${index}`}>
-              <span className="skill-name">{skill.name}</span>
-            </div>
-          ))}
+        <div className="skills-toolbar">
+          <div className="skills-filter" role="tablist" aria-label="Skill categories">
+            {skillCategories.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat.id];
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === cat.id}
+                  className={`filter-btn ${activeCategory === cat.id ? 'active' : ''}`}
+                  onClick={() => handleCategoryChange(cat.id)}
+                >
+                  {Icon && <Icon size={16} />}
+                  <span>{cat.label}</span>
+                  <span className="filter-count">{getCategoryCount(cat.id)}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="skills-search-box">
+            <Search size={16} className="skills-search-icon" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search skill (e.g. SQL, React, SAS)..."
+              aria-label="Search skills"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="skills-search-clear"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
         </div>
+
+        {filteredSkills.length === 0 ? (
+          <div className="surface-card skills-empty">
+            <p>No skills match &ldquo;{searchQuery}&rdquo; in this category.</p>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory('All');
+              }}
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          <div className="skills-grid">
+            {filteredSkills.map((skill) => {
+              const isSelected = selectedSkill?.name === skill.name;
+              return (
+                <button
+                  key={skill.name}
+                  type="button"
+                  className={`surface-card interactive-card skill-card ${
+                    isSelected ? 'selected' : ''
+                  }`}
+                  onClick={() => setSelectedSkill(skill)}
+                  aria-pressed={isSelected}
+                >
+                  <span className="skill-card-category">{skill.category}</span>
+                  <span className="skill-name">{skill.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {selectedSkill && (
+          <div className="surface-card skill-inspector" aria-live="polite">
+            <div className="skill-inspector-meta">
+              <Sparkles size={16} />
+              <span>{selectedSkill.category}</span>
+            </div>
+            <div className="skill-inspector-content">
+              <div>
+                <h3>{selectedSkill.name}</h3>
+                <p>{selectedSkill.context}</p>
+              </div>
+              <a href="#projects" className="btn btn-outline btn-sm">
+                See Applied in SAKT <ArrowRight size={15} />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

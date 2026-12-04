@@ -1,69 +1,114 @@
-import React from 'react';
-import { GraduationCap, Award } from 'lucide-react';
+import React, { useState } from 'react';
+import { GraduationCap, Award, CheckCircle2, Sparkles } from 'lucide-react';
+import { educationData, certificationsData } from '../data/portfolioData';
 import './Education.css';
 
 const Education = () => {
-  const educationData = [
-    {
-      degree: "Bachelor of Computer Science (Software Engineering) with Honours",
-      school: "Universiti Tun Hussein Onn Malaysia (UTHM), Batu Pahat, Johor",
-      period: "Oct 2023 – Present",
-      gpa: "3.29",
-      icon: <GraduationCap size={24} />
-    },
-    {
-      degree: "Diploma in Computer Science And Mathematics",
-      school: "Universiti Teknologi Mara, Jasin, Melaka",
-      period: "Oct 2018 – Mar 2021",
-      gpa: "3.07",
-      icon: <GraduationCap size={24} />
-    }
-  ];
-
-  const certifications = [
-    "SAS Viya Overview",
-    "Data Literacy in Practice",
-    "Data Literacy Essentials",
-    "CCNA: Introduction to Networks",
-    "Fundamentals of Cloud Computing"
-  ];
+  const [selectedCertId, setSelectedCertId] = useState(certificationsData[0].id);
+  const activeCert =
+    certificationsData.find((c) => c.id === selectedCertId) || certificationsData[0];
 
   return (
-    <section id="education" className="section bg-secondary">
+    <section id="education" className="section section-band">
       <div className="container">
-        <h2 className="section-title">Education & Certifications</h2>
-        
+        <div className="section-header">
+          <span className="section-eyebrow">01 / Academic Foundation</span>
+          <h2 className="section-title">Education &amp; Certifications</h2>
+          <p className="section-subtitle">
+            Computer Science training spanning UiTM and UTHM, paired with industry certifications in
+            SAS analytics, data literacy, networking, and cloud computing.
+          </p>
+        </div>
+
         <div className="education-grid">
           <div className="education-column">
-            <h3 className="column-title">Academic Background</h3>
-            <div className="timeline">
-              {educationData.map((item, index) => (
-                <div className="timeline-item" key={index}>
-                  <div className="timeline-icon">
-                    {item.icon}
-                  </div>
-                  <div className="timeline-content card">
-                    <span className="period">{item.period}</span>
-                    <h4 className="degree">{item.degree}</h4>
-                    <p className="school">{item.school}</p>
-                    <div className="gpa-badge">CGPA: {item.gpa}</div>
-                  </div>
-                </div>
-              ))}
+            <h3 className="column-title">Academic Degrees</h3>
+            <div className="edu-cards">
+              {educationData.map((edu) => {
+                const gpaPercent = Math.min(100, (parseFloat(edu.gpa) / 4.0) * 100);
+                return (
+                  <article className="surface-card edu-card" key={edu.id}>
+                    <div className="edu-card-top">
+                      <div className="edu-icon-wrap">
+                        <GraduationCap size={22} />
+                      </div>
+                      <div className="edu-meta-badges">
+                        <span className="mono-tag">{edu.period}</span>
+                        <span className="edu-status-pill">{edu.status}</span>
+                      </div>
+                    </div>
+
+                    <h4 className="degree">{edu.degree}</h4>
+                    <p className="school">{edu.school}</p>
+
+                    <div className="edu-gpa-box">
+                      <div className="edu-gpa-row">
+                        <span>Current CGPA</span>
+                        <strong>
+                          {edu.gpa} <small>/ {edu.scale}</small>
+                        </strong>
+                      </div>
+                      <div className="edu-gpa-track" aria-hidden="true">
+                        <div className="edu-gpa-fill" style={{ width: `${gpaPercent}%` }} />
+                      </div>
+                    </div>
+
+                    <ul className="edu-focus-list">
+                      {edu.focusAreas.map((area) => (
+                        <li key={area}>
+                          <CheckCircle2 size={15} />
+                          <span>{area}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
             </div>
           </div>
-          
+
           <div className="certifications-column">
-            <h3 className="column-title">Certifications</h3>
-            <div className="certifications-list card">
-              <ul>
-                {certifications.map((cert, index) => (
-                  <li key={index} className="cert-item">
-                    <Award className="cert-icon" size={20} />
-                    <span>{cert}</span>
-                  </li>
-                ))}
-              </ul>
+            <h3 className="column-title">Verified Certifications</h3>
+            <div className="surface-card certs-explorer">
+              <p className="certs-helper">
+                Select any certification below to inspect domain competencies:
+              </p>
+
+              <div className="certs-selector" role="tablist" aria-label="Certifications">
+                {certificationsData.map((cert) => {
+                  const isActive = cert.id === activeCert.id;
+                  return (
+                    <button
+                      key={cert.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`cert-pill-btn ${isActive ? 'active' : ''}`}
+                      onClick={() => setSelectedCertId(cert.id)}
+                    >
+                      <Award size={16} className="cert-btn-icon" />
+                      <span className="cert-btn-title">{cert.title}</span>
+                      <span className="cert-btn-domain">{cert.domain}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="cert-detail-panel" role="tabpanel">
+                <div className="cert-detail-header">
+                  <Sparkles size={16} />
+                  <span>{activeCert.domain}</span>
+                </div>
+                <h4>{activeCert.title}</h4>
+                <p>{activeCert.summary}</p>
+                <div className="cert-skills-tags">
+                  {activeCert.skillsApplied.map((skill) => (
+                    <span className="mono-tag" key={skill}>
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

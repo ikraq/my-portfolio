@@ -1,37 +1,214 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { ArrowUp, FileText, Copy } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Education from './components/Education';
 import Skills from './components/Skills';
-import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Contact from './components/Contact';
+import ResumeModal from './components/ResumeModal';
+import CommandPalette from './components/CommandPalette';
+import { profileData } from './data/portfolioData';
 import './index.css';
 
+const SECTION_IDS = ['home', 'education', 'skills', 'projects', 'experience', 'contact'];
+
 function App() {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('ikraq-theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+  const [activeSection, setActiveSection] = useState('home');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [runSignal, setRunSignal] = useState(0);
+  const [hireSignal, setHireSignal] = useState(0);
+
+  const showToast = useCallback((message) => {
+    setToastMessage(message);
+  }, []);
+
+  useEffect(() => {
+    if (!toastMessage) return undefined;
+    const timer = setTimeout(() => setToastMessage(''), 2800);
+    return () => clearTimeout(timer);
+  }, [toastMessage]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('ikraq-theme', theme);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
-  };
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      setScrollProgress(pct);
+
+      let current = 'home';
+      const offset = 150;
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop - offset <= scrollTop) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      showToast(`Switched to ${next} mode`);
+      return next;
+    });
+  }, [showToast]);
+
+  const handleCopy = useCallback(
+    async (text, successMsg) => {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        }
+        showToast(successMsg);
+      } catch {
+        showToast(successMsg);
+      }
+    },
+    [showToast]
+  );
+
+  const handleHireClick = useCallback(() => {
+    setHireSignal((n) => n + 1);
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
 
   return (
     <div className="App">
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <Hero />
-      <Education />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Contact />
-      
-      <footer style={{ textAlign: 'center', padding: '2rem', borderTop: '1px solid var(--border-color)', color: 'var(--text-muted)' }}>
-        <p>&copy; {new Date().getFullYear()} Mohamad Ikraq Izhar. All rights reserved.</p>
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
+      </div>
+
+      <Navbar
+        theme={theme}
+        toggleTheme={toggleTheme}
+        activeSection={activeSection}
+        onOpenResume={() => setIsResumeOpen(true)}
+        onOpenCommandPalette={() => setIsPaletteOpen(true)}
+        onHireClick={handleHireClick}
+      />
+
+      <main>
+        <Hero
+          onHireClick={handleHireClick}
+          onOpenResume={() => setIsResumeOpen(true)}
+          onCopy={handleCopy}
+          runSignal={runSignal}
+        />
+        <Education />
+        <Skills />
+        <Projects />
+        <Experience
+          onOpenResume={() => setIsResumeOpen(true)}
+          onHireClick={handleHireClick}
+        />
+        <Contact onCopy={handleCopy} hireSignal={hireSignal} />
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <div className="footer-brand">
+            <strong>{profileData.shortName}</strong>
+            <span>
+              &copy; {new Date().getFullYear()} &middot; UTHM Software Engineering &amp; Data
+              Analytics Portfolio
+            </span>
+          </div>
+
+          <div className="footer-links">
+            <button
+              type="button"
+              className="footer-action"
+              onClick={() => handleCopy(profileData.email, `Email copied: ${profileData.email}`)}
+            >
+              <Copy size={14} /> {profileData.email}
+            </button>
+            <button
+              type="button"
+              className="footer-action"
+              onClick={() => setIsResumeOpen(true)}
+            >
+              <FileText size={14} /> Resume
+            </button>
+            <a
+              href={profileData.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="footer-action"
+            >
+              GitHub
+            </a>
+            <button
+              type="button"
+              className="footer-action"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            >
+              <ArrowUp size={14} /> Top
+            </button>
+          </div>
+        </div>
       </footer>
+
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+        onCopy={handleCopy}
+      />
+
+      <CommandPalette
+        isOpen={isPaletteOpen}
+        onClose={() => setIsPaletteOpen(false)}
+        theme={theme}
+        toggleTheme={toggleTheme}
+        onOpenResume={() => setIsResumeOpen(true)}
+        onCopy={handleCopy}
+        onRunConsole={() => setRunSignal((n) => n + 1)}
+        onHireClick={handleHireClick}
+      />
+
+      {toastMessage && (
+        <div className="toast-banner" role="status" aria-live="polite">
+          <span className="toast-dot" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
     </div>
   );
 }
