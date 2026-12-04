@@ -70,7 +70,8 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
   const handleInsertStarterNote = () => {
     const senderGreet = formData.name ? `Best regards,\n${formData.name}` : 'Best regards,';
     const nextSubject = formData.subject.trim() || 'Opportunity in Software / Data Analytics';
-    const text = `Hi Mohamad Ikraq,\n\nWe reviewed your portfolio and would like to discuss a ${nextSubject.toLowerCase()} with our team. When are you available for a quick intro call?\n\n${senderGreet}`;
+    const article = /^[aeiou]/i.test(nextSubject) ? 'an' : 'a';
+    const text = `Hi Mohamad Ikraq,\n\nWe reviewed your portfolio and would like to discuss ${article} ${nextSubject.toLowerCase()} with our team. When are you available for a quick intro call?\n\n${senderGreet}`;
     setFormData((prev) => ({
       ...prev,
       subject: nextSubject,
