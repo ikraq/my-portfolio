@@ -102,23 +102,11 @@ const Navbar = ({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="nav-icon-pill"
-              title="Quick Navigation (Ctrl+K)"
+              className="theme-toggle"
+              title="Quick Navigation & Resume (Ctrl+K)"
               aria-label="Open Quick Navigation Palette"
             >
-              <Search size={14} />
-              <kbd>Ctrl K</kbd>
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenResume}
-              className="nav-icon-btn"
-              title="Preview & Save Resume"
-              aria-label="Preview Resume"
-            >
-              <FileText size={16} />
-              <span>Resume</span>
+              <Search size={16} />
             </button>
 
             <button

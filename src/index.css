@@ -6,7 +6,7 @@
   --bg-band-glass: rgba(241, 245, 249, 0.58);
   --bg-surface: rgba(255, 255, 255, 0.9);
   --bg-elevated: #ffffff;
-  --bg-glass: rgba(248, 250, 252, 0.84);
+  --bg-glass: rgba(248, 250, 252, 0.92);
   --bg-code: #0f172a;
 
   --text-primary: #0f172a;
@@ -47,7 +47,7 @@
   --bg-band-glass: rgba(11, 16, 29, 0.56);
   --bg-surface: rgba(15, 22, 37, 0.88);
   --bg-elevated: #141d30;
-  --bg-glass: rgba(6, 9, 17, 0.8);
+  --bg-glass: rgba(6, 9, 17, 0.92);
   --bg-code: #090e1a;
 
   --text-primary: #f8fafc;
@@ -76,7 +76,7 @@
   --bg-band-glass: rgba(18, 16, 23, 0.6);
   --bg-surface: rgba(24, 21, 32, 0.9);
   --bg-elevated: #211d2b;
-  --bg-glass: rgba(11, 10, 14, 0.84);
+  --bg-glass: rgba(11, 10, 14, 0.92);
   --bg-code: #0f0d15;
 
   --text-primary: #f5f5f4;

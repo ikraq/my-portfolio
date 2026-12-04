@@ -9,7 +9,6 @@ import {
   RotateCcw,
   Sparkles,
   Clock,
-  CalendarRange,
   MessageSquare,
   Eye,
   Edit3,
@@ -24,30 +23,24 @@ const SUBJECT_OPTIONS = [
   { id: 'General Inquiry', short: 'General' },
 ];
 
-const ARRANGEMENT_CHIPS = ['On-Site', 'Hybrid', 'Remote'];
-const INTERVIEW_CHIPS = ['Google Meet / Teams', 'Phone Screen', 'Technical Task'];
-
 const INTERNSHIP_PHASES = [
   {
     id: 'phase-1',
     span: 'Aug – Sep 2026',
-    title: 'Phase 1 · Domain & Data Onboarding',
-    detail:
-      'Ramp up fast on your team’s codebase, relational schemas, SQL pipelines, and reporting standards.',
+    title: 'Phase 1 · Onboarding & Data Systems',
+    detail: 'Ramp up on codebase architecture, SQL pipelines, and team standards.',
   },
   {
     id: 'phase-2',
     span: 'Oct – Nov 2026',
     title: 'Phase 2 · Production Delivery & Analytics',
-    detail:
-      'Ship full-stack features, clean data workflows, automated KPI dashboards, and tested database modules.',
+    detail: 'Ship tested software features, data cleaning flows, and KPI dashboards.',
   },
   {
     id: 'phase-3',
     span: 'Dec 2026 – Jan 2027',
     title: 'Phase 3 · Optimization & Handover',
-    detail:
-      'Document architecture (SRS/UML/ERD), harden edge cases, and complete final UTHM industrial evaluation.',
+    detail: 'Complete SRS/UML documentation, edge-case hardening, and UTHM evaluation.',
   },
 ];
 
@@ -57,7 +50,6 @@ function getMalaysiaTimeString() {
       timeZone: 'Asia/Kuala_Lumpur',
       hour: '2-digit',
       minute: '2-digit',
-      second: '2-digit',
       hour12: true,
     }).format(new Date());
   } catch {
@@ -72,8 +64,6 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     subject: 'Internship Opportunity',
     message: '',
   });
-  const [arrangement, setArrangement] = useState('Hybrid');
-  const [interviewStep, setInterviewStep] = useState('Google Meet / Teams');
   const [activePhaseId, setActivePhaseId] = useState(INTERNSHIP_PHASES[0].id);
   const [composerTab, setComposerTab] = useState('write');
   const [submittedDraft, setSubmittedDraft] = useState(null);
@@ -82,7 +72,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
   const nameInputRef = useRef(null);
 
   useEffect(() => {
-    const id = setInterval(() => setMalaysiaTime(getMalaysiaTimeString()), 1000);
+    const id = setInterval(() => setMalaysiaTime(getMalaysiaTimeString()), 30000);
     return () => clearInterval(id);
   }, []);
 
@@ -107,29 +97,25 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const synthesizeSmartTemplate = (subj, arr, iview) => {
+  const handleInsertStarterNote = () => {
     const senderGreet = formData.name ? `Best regards,\n${formData.name}` : 'Best regards,';
-    if (subj === 'General Inquiry') {
-      return `Hi Mohamad Ikraq,\n\nI saw your portfolio and wanted to connect regarding a software / data collaboration via ${iview}.\n\n${senderGreet}`;
-    }
-    return `Hi Mohamad Ikraq,\n\nWe reviewed your portfolio and would like to discuss a 6-month ${subj} (${arr}, ${profileData.internshipPeriod}) with our team.\n\nAre you available for a quick ${iview} session this week?\n\n${senderGreet}`;
-  };
-
-  const handleGenerateTemplate = () => {
-    const generated = synthesizeSmartTemplate(formData.subject, arrangement, interviewStep);
-    setFormData((prev) => ({ ...prev, message: generated }));
+    const text =
+      formData.subject === 'General Inquiry'
+        ? `Hi Mohamad Ikraq,\n\nI visited your portfolio and would like to connect regarding a collaboration or engineering opportunity.\n\n${senderGreet}`
+        : `Hi Mohamad Ikraq,\n\nWe reviewed your portfolio and would like to discuss a 6-month ${formData.subject} (${profileData.internshipPeriod}) with our team. When are you available for a quick intro call?\n\n${senderGreet}`;
+    setFormData((prev) => ({ ...prev, message: text }));
     setComposerTab('write');
   };
 
   const buildMailtoHref = (draft) => {
-    const body = `From: ${draft.name} (${draft.email})\nArrangement: ${arrangement} | Preferred Next Step: ${interviewStep}\n\n${draft.message}`;
+    const body = `From: ${draft.name} (${draft.email})\n\n${draft.message}`;
     return `mailto:${profileData.email}?subject=${encodeURIComponent(
       draft.subject
     )}&body=${encodeURIComponent(body)}`;
   };
 
   const buildGmailHref = (draft) => {
-    const body = `From: ${draft.name} (${draft.email})\nArrangement: ${arrangement} | Preferred Next Step: ${interviewStep}\n\n${draft.message}`;
+    const body = `From: ${draft.name} (${draft.email})\n\n${draft.message}`;
     return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
       profileData.email
     )}&su=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(body)}`;
@@ -138,7 +124,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
   const buildWhatsAppHref = (draft) => {
     const text = draft
       ? `[${draft.subject}] Hi Ikraq, I'm ${draft.name} (${draft.email}). ${draft.message}`
-      : `Hi Mohamad Ikraq, I reviewed your portfolio and would like to connect regarding a ${formData.subject}.`;
+      : `Hi Mohamad Ikraq, I saw your portfolio and would like to connect regarding a ${formData.subject}.`;
     return `https://wa.me/60172728387?text=${encodeURIComponent(text)}`;
   };
 
@@ -153,7 +139,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     window.location.href = buildMailtoHref(draft);
     onCopy(
       profileData.email,
-      `Dispatch ready for ${profileData.email} — Gmail, WhatsApp & copy actions ready`
+      `Message prepared for ${profileData.email} — Gmail, WhatsApp & copy actions ready`
     );
   };
 
@@ -164,44 +150,35 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
     <section id="contact" className={`section ${isBand ? 'section-band' : ''}`}>
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">{stepNumber} / Direct Dispatch Hub</span>
+          <span className="section-eyebrow">{stepNumber} / Direct Dispatch</span>
           <h2 className="section-title">Let&apos;s Connect</h2>
           <p className="section-subtitle">
-            Seeking a 6-month industrial training placement ({profileData.internshipPeriod}) in
-            Data Analytics, Data Science, or Software Engineering. Build a tailored inquiry or reach
-            out in one click.
+            Available for a 6-month industrial training placement ({profileData.internshipPeriod})
+            in Data Analytics, Data Science, or Software Engineering.
           </p>
         </div>
 
-        <div className="contact-hub-grid">
-          {/* Left Column: Live Availability Radar + Phase Timeline + 2x2 Action Tiles */}
+        <div className="contact-clean-grid">
+          {/* Left Column: Calm Editorial Intro + Clean Unified Channel List */}
           <div className="contact-left-col">
-            <div className="surface-card availability-radar-card">
-              <div className="radar-top-row">
+            <div className="availability-header-block">
+              <div className="availability-meta-row">
                 <span className="radar-live-badge">
-                  <span className="badge-dot" /> Open for Aug 2026 Placement
+                  <span className="badge-dot" /> Available Aug 2026 – Jan 2027
                 </span>
                 <span className="radar-clock">
                   <Clock size={13} /> {malaysiaTime} MYT
                 </span>
               </div>
 
-              <div className="radar-headline">
-                <CalendarRange size={18} className="radar-cal-icon" />
-                <div>
-                  <h3>6-Month Placement Roadmap</h3>
-                  <p>Click any window below to preview internship readiness milestones:</p>
-                </div>
-              </div>
-
-              <div className="phase-pills" role="tablist" aria-label="Internship timeline phases">
+              <div className="phase-switcher" role="tablist" aria-label="Internship milestones">
                 {INTERNSHIP_PHASES.map((phase) => (
                   <button
                     key={phase.id}
                     type="button"
                     role="tab"
                     aria-selected={activePhase.id === phase.id}
-                    className={`phase-pill-btn ${activePhase.id === phase.id ? 'active' : ''}`}
+                    className={`phase-tab ${activePhase.id === phase.id ? 'active' : ''}`}
                     onClick={() => setActivePhaseId(phase.id)}
                   >
                     {phase.span}
@@ -209,126 +186,136 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                 ))}
               </div>
 
-              <div className="phase-detail-box" role="tabpanel">
+              <div className="phase-summary" role="tabpanel">
                 <strong>{activePhase.title}</strong>
                 <p>{activePhase.detail}</p>
               </div>
             </div>
 
-            <div className="contact-tiles-grid">
-              <div className="surface-card contact-bento-tile">
-                <div className="tile-head">
-                  <div className="tile-icon">
-                    <Mail size={18} />
-                  </div>
-                  <button
-                    type="button"
-                    className="tile-action-pill"
-                    onClick={() =>
-                      handleCopyItem('email', profileData.email, `Email copied: ${profileData.email}`)
-                    }
-                  >
-                    {copiedId === 'email' ? <Check size={13} /> : <Copy size={13} />}
-                    <span>{copiedId === 'email' ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
-                <span className="tile-label">Direct Email</span>
-                <a href={`mailto:${profileData.email}`} className="tile-value">
-                  {profileData.email}
-                </a>
-              </div>
-
-              <div className="surface-card contact-bento-tile">
-                <div className="tile-head">
-                  <div className="tile-icon tile-icon-emerald">
-                    <MessageSquare size={18} />
-                  </div>
-                  <div className="tile-multi-actions">
-                    <button
-                      type="button"
-                      className="tile-action-pill"
-                      onClick={() =>
-                        handleCopyItem(
-                          'phone',
-                          profileData.phoneDisplay,
-                          `Phone copied: ${profileData.phoneDisplay}`
-                        )
-                      }
-                      aria-label="Copy phone number"
-                    >
-                      {copiedId === 'phone' ? <Check size={13} /> : <Copy size={13} />}
-                    </button>
-                    <a
-                      href={buildWhatsAppHref(null)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="tile-action-pill tile-wa-link"
-                    >
-                      <span>WhatsApp</span>
-                      <ExternalLink size={12} />
+            <div className="surface-card channels-unified-card">
+              <div className="channel-row">
+                <div className="channel-left">
+                  <Mail size={17} className="channel-icon" />
+                  <div>
+                    <span className="channel-label">Email</span>
+                    <a href={`mailto:${profileData.email}`} className="channel-value">
+                      {profileData.email}
                     </a>
                   </div>
                 </div>
-                <span className="tile-label">Phone / WhatsApp</span>
-                <a href={profileData.phoneHref} className="tile-value">
-                  {profileData.phoneDisplay}
+                <button
+                  type="button"
+                  className="channel-action-btn"
+                  onClick={() =>
+                    handleCopyItem('email', profileData.email, `Email copied: ${profileData.email}`)
+                  }
+                  aria-label="Copy email address"
+                >
+                  {copiedId === 'email' ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copiedId === 'email' ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+
+              <div className="channel-row">
+                <div className="channel-left">
+                  <MessageSquare size={17} className="channel-icon channel-icon-emerald" />
+                  <div>
+                    <span className="channel-label">Phone / WhatsApp</span>
+                    <a href={profileData.phoneHref} className="channel-value">
+                      {profileData.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+                <div className="channel-actions-pair">
+                  <button
+                    type="button"
+                    className="channel-action-icon"
+                    onClick={() =>
+                      handleCopyItem(
+                        'phone',
+                        profileData.phoneDisplay,
+                        `Phone copied: ${profileData.phoneDisplay}`
+                      )
+                    }
+                    aria-label="Copy phone number"
+                    title="Copy phone number"
+                  >
+                    {copiedId === 'phone' ? <Check size={14} /> : <Copy size={14} />}
+                  </button>
+                  <a
+                    href={buildWhatsAppHref(null)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="channel-action-btn"
+                  >
+                    <span>WhatsApp</span>
+                    <ExternalLink size={13} />
+                  </a>
+                </div>
+              </div>
+
+              <div className="channel-row">
+                <div className="channel-left">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="channel-icon"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.03c3.15-.38 6.5-1.4 6.5-7.17A5.3 5.3 0 0 0 19 4.5a5.3 5.3 0 0 0-.1-3.5s-1.4-.4-4.5 2.5a14.2 14.2 0 0 0-8 0C3.3 1 1.9 1.4 1.9 1.4A5.3 5.3 0 0 0 1.8 4.9a5.3 5.3 0 0 0-1.5 3.3c0 5.77 3.35 6.79 6.5 7.17A4.8 4.8 0 0 0 5.8 18v4" />
+                  </svg>
+                  <div>
+                    <span className="channel-label">GitHub</span>
+                    <a
+                      href={profileData.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="channel-value"
+                    >
+                      {profileData.githubHandle}
+                    </a>
+                  </div>
+                </div>
+                <a
+                  href={profileData.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="channel-action-btn"
+                >
+                  <span>Profile</span>
+                  <ExternalLink size={13} />
                 </a>
               </div>
 
-              <a
-                href={profileData.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="surface-card interactive-card contact-bento-tile"
-              >
-                <div className="tile-head">
-                  <div className="tile-icon">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.03c3.15-.38 6.5-1.4 6.5-7.17A5.3 5.3 0 0 0 19 4.5a5.3 5.3 0 0 0-.1-3.5s-1.4-.4-4.5 2.5a14.2 14.2 0 0 0-8 0C3.3 1 1.9 1.4 1.9 1.4A5.3 5.3 0 0 0 1.8 4.9a5.3 5.3 0 0 0-1.5 3.3c0 5.77 3.35 6.79 6.5 7.17A4.8 4.8 0 0 0 5.8 18v4" />
-                    </svg>
+              <div className="channel-row">
+                <div className="channel-left">
+                  <MapPin size={17} className="channel-icon" />
+                  <div>
+                    <span className="channel-label">Location</span>
+                    <span className="channel-value">Kluang / Batu Pahat, Johor</span>
                   </div>
-                  <span className="tile-action-pill">
-                    <span>Explore</span>
-                    <ExternalLink size={12} />
-                  </span>
                 </div>
-                <span className="tile-label">GitHub Repositories</span>
-                <span className="tile-value">{profileData.githubHandle}</span>
-              </a>
-
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Kluang,+Johor,+Malaysia"
-                target="_blank"
-                rel="noreferrer"
-                className="surface-card interactive-card contact-bento-tile"
-              >
-                <div className="tile-head">
-                  <div className="tile-icon">
-                    <MapPin size={18} />
-                  </div>
-                  <span className="tile-action-pill">
-                    <span>Map</span>
-                    <ExternalLink size={12} />
-                  </span>
-                </div>
-                <span className="tile-label">Home &amp; Campus Base</span>
-                <span className="tile-value">Kluang / Batu Pahat, Johor</span>
-              </a>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Kluang,+Johor,+Malaysia"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="channel-action-btn"
+                >
+                  <span>Map</span>
+                  <ExternalLink size={13} />
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive Smart Composer & Envelope Preview */}
+          {/* Right Column: Clean Minimalist Composer + Envelope Preview */}
           <div className="surface-card contact-composer-card">
             <div className="composer-topbar">
               <div className="composer-route">
@@ -337,7 +324,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
               </div>
 
               {!submittedDraft && (
-                <div className="composer-mode-tabs" role="tablist" aria-label="Composer view mode">
+                <div className="composer-mode-tabs" role="tablist" aria-label="Composer mode">
                   <button
                     type="button"
                     role="tab"
@@ -354,7 +341,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     className={`composer-tab ${composerTab === 'preview' ? 'active' : ''}`}
                     onClick={() => setComposerTab('preview')}
                   >
-                    <Eye size={13} /> Envelope Preview
+                    <Eye size={13} /> Preview
                   </button>
                 </div>
               )}
@@ -363,24 +350,21 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
             {submittedDraft ? (
               <div className="draft-confirmation">
                 <div className="draft-badge">
-                  <Check size={16} /> Message Payload Ready
+                  <Check size={15} /> Ready to Send
                 </div>
-                <h3>Send to {profileData.email}</h3>
+                <h3>Choose how to deliver your note</h3>
                 <p className="draft-desc">
-                  Your mail client was triggered. Pick any instant dispatch channel below — Gmail
-                  Web, WhatsApp, or Copy — to guarantee delivery on any device:
+                  Your mail app was opened. You can also send immediately via Gmail Web, WhatsApp,
+                  or copy the message below:
                 </p>
 
                 <div className="draft-preview-box">
                   <div className="draft-meta">
                     <span>
-                      <strong>Subject:</strong> {submittedDraft.subject} ({arrangement})
+                      <strong>Subject:</strong> {submittedDraft.subject}
                     </span>
                     <span>
                       <strong>From:</strong> {submittedDraft.name} ({submittedDraft.email})
-                    </span>
-                    <span>
-                      <strong>Next Step:</strong> {interviewStep}
                     </span>
                   </div>
                   <p>{submittedDraft.message}</p>
@@ -404,7 +388,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     Send via WhatsApp <ExternalLink size={15} />
                   </a>
                   <a href={buildMailtoHref(submittedDraft)} className="btn btn-outline">
-                    Default Mail App <Mail size={15} />
+                    Mail App <Mail size={15} />
                   </a>
                   <button
                     type="button"
@@ -412,13 +396,13 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     onClick={() =>
                       handleCopyItem(
                         'full-msg',
-                        `To: ${profileData.email}\nSubject: ${submittedDraft.subject}\nFrom: ${submittedDraft.name} (${submittedDraft.email})\nArrangement: ${arrangement} | Next Step: ${interviewStep}\n\n${submittedDraft.message}`,
+                        `To: ${profileData.email}\nSubject: ${submittedDraft.subject}\nFrom: ${submittedDraft.name} (${submittedDraft.email})\n\n${submittedDraft.message}`,
                         'Full email message copied to clipboard'
                       )
                     }
                   >
                     {copiedId === 'full-msg' ? <Check size={15} /> : <Copy size={15} />}
-                    {copiedId === 'full-msg' ? 'Message Copied' : 'Copy Full Message'}
+                    {copiedId === 'full-msg' ? 'Copied' : 'Copy Message'}
                   </button>
                 </div>
 
@@ -435,50 +419,47 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     });
                   }}
                 >
-                  <RotateCcw size={15} /> Compose Another Inquiry
+                  <RotateCcw size={15} /> Compose Another
                 </button>
               </div>
             ) : composerTab === 'preview' ? (
               <div className="envelope-preview-stage">
                 <div className="envelope-header-card">
                   <div>
-                    <span>Recipient</span>
+                    <span>To</span>
                     <strong>{profileData.email}</strong>
                   </div>
                   <div>
                     <span>From</span>
                     <strong>
-                      {formData.name || 'Recruiter / Hiring Manager'} (
-                      {formData.email || 'name@company.com'})
+                      {formData.name || 'Your Name'} ({formData.email || 'name@company.com'})
                     </strong>
                   </div>
                   <div>
                     <span>Subject</span>
-                    <strong>
-                      {formData.subject} · {arrangement} · {interviewStep}
-                    </strong>
+                    <strong>{formData.subject}</strong>
                   </div>
                 </div>
                 <div className="envelope-body-card">
                   <p>
                     {formData.message ||
-                      'Your message body is empty. Switch to Compose or click "Build Tailored Draft" below to generate a starter inquiry.'}
+                      'No message written yet — click "Use Starter Note" or switch back to Compose.'}
                   </p>
                 </div>
                 <div className="envelope-actions-row">
                   <button
                     type="button"
                     className="btn btn-outline btn-sm"
-                    onClick={handleGenerateTemplate}
+                    onClick={handleInsertStarterNote}
                   >
-                    <Sparkles size={14} /> Build Tailored Draft
+                    <Sparkles size={14} /> Use Starter Note
                   </button>
                   <button
                     type="button"
                     className="btn btn-primary btn-sm"
                     onClick={() => setComposerTab('write')}
                   >
-                    <Edit3 size={14} /> Back to Edit
+                    <Edit3 size={14} /> Back to Compose
                   </button>
                 </div>
               </div>
@@ -503,7 +484,7 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                     <label htmlFor="email">
                       Your Email
                       {formData.email && !isEmailValid && (
-                        <span className="field-warn"> · Enter valid email</span>
+                        <span className="field-warn"> · Invalid email</span>
                       )}
                     </label>
                     <input
@@ -536,70 +517,36 @@ const Contact = ({ isBand = false, stepNumber = '06', onCopy, hireSignal }) => {
                   </div>
                 </div>
 
-                <div className="smart-context-row">
-                  <div className="form-group">
-                    <label>Work Mode</label>
-                    <div className="chip-selector-row">
-                      {ARRANGEMENT_CHIPS.map((mode) => (
-                        <button
-                          key={mode}
-                          type="button"
-                          className={`choice-pill choice-pill-sm ${arrangement === mode ? 'active' : ''}`}
-                          onClick={() => setArrangement(mode)}
-                        >
-                          {mode}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label>Next Step</label>
-                    <div className="chip-selector-row">
-                      {INTERVIEW_CHIPS.map((iv) => (
-                        <button
-                          key={iv}
-                          type="button"
-                          className={`choice-pill choice-pill-sm ${interviewStep === iv ? 'active' : ''}`}
-                          onClick={() => setInterviewStep(iv)}
-                        >
-                          {iv}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
                 <div className="form-group">
                   <div className="label-row">
                     <label htmlFor="message">Message</label>
                     <button
                       type="button"
                       className="template-fill-btn"
-                      onClick={handleGenerateTemplate}
+                      onClick={handleInsertStarterNote}
                     >
-                      <Sparkles size={13} /> Build Tailored Draft
+                      <Sparkles size={13} /> Use Starter Note
                     </button>
                   </div>
                   <textarea
                     id="message"
                     name="message"
-                    rows="4"
+                    rows="5"
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    placeholder="Write your note or click 'Build Tailored Draft' to synthesize one from your selections above..."
+                    placeholder="Share your internship role details or click 'Use Starter Note'..."
                   />
                 </div>
 
                 <div className="composer-submit-row">
                   <span className="readiness-hint">
                     {isReadyToDispatch
-                      ? 'Ready to dispatch via Email / Gmail / WhatsApp'
-                      : `${formData.message.trim().length} chars`}
+                      ? 'Ready to send via Email or WhatsApp'
+                      : 'Fill name, valid email & message'}
                   </span>
                   <button type="submit" className="btn btn-primary submit-btn">
-                    Dispatch to Ikraq <Send size={16} />
+                    Send Message <Send size={16} />
                   </button>
                 </div>
               </form>
